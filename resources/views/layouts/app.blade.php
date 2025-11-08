@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>@yield('title', 'Blood Finder')</title>
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path fill='%23dc2626' d='M50 10C40 10 35 20 35 30c0 15 15 35 15 50 0-15 15-35 15-50 0-10-5-20-15-20z'/><circle cx='50' cy='55' r='15' fill='%23991b1b'/></svg>">
+  
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {

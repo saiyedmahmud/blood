@@ -5,6 +5,8 @@ namespace App\Http\Controllers;
 use App\Models\DonationRequest;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\DonationRequestNotification;
 
 class DonationRequestController extends Controller
 {
@@ -52,7 +54,20 @@ class DonationRequestController extends Controller
         $validated['requester_id'] = auth()->id();
         $validated['status'] = 'pending';
 
-        DonationRequest::create($validated);
+        $donationRequest = DonationRequest::create($validated);
+        
+        // Load relationships for the email
+        $donationRequest->load(['donor', 'requester']);
+
+        // Send email notification to donor if they have an email
+        if ($donationRequest->donor && $donationRequest->donor->email) {
+            try {
+                Mail::to($donationRequest->donor->email)->send(new DonationRequestNotification($donationRequest));
+            } catch (\Exception $e) {
+                // Log the error but don't stop the process
+                \Log::error('Failed to send donation request email: ' . $e->getMessage());
+            }
+        }
 
         return redirect()->route('donation-requests.index')->with('success', 'Donation request sent successfully!');
     }
