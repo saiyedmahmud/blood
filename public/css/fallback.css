@@ -1,0 +1,15 @@
+/* Minimal fallback styles to make the app usable if Tailwind classes are not present */
+html,body{font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial,'Noto Sans',sans-serif;margin:0;padding:0;background:#f8fafc;color:#111}
+nav{background:#fff;border-bottom:1px solid #e5e7eb}
+nav .container{max-width:980px;margin:0 auto;padding:0 16px}
+nav a{color:#111;text-decoration:none;margin-right:12px}
+main{max-width:980px;margin:24px auto;padding:0 16px}
+h1{font-size:1.5rem;margin-bottom:12px}
+form{background:#fff;padding:16px;border:1px solid #e5e7eb;border-radius:6px}
+input[type=text],input[type=password],select,input[type=date]{width:100%;padding:8px;border:1px solid #d1d5db;border-radius:4px;margin-top:6px;margin-bottom:12px}
+button{background:#2563eb;color:#fff;padding:8px 12px;border:none;border-radius:6px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff}
+th,td{padding:8px;border-top:1px solid #e5e7eb;text-align:left}
+.card{background:#fff;padding:12px;border:1px solid #e5e7eb;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:768px){.grid{grid-template-columns:1fr}}
