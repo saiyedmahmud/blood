@@ -21,6 +21,7 @@ class ProfileController extends Controller
 
         $data = $request->validate([
             'name' => 'required|string|max:100',
+            'email' => 'nullable|email|max:255',
             'city' => 'nullable|string|max:100',
             'blood_group' => ['required', Rule::in(['A+','A-','B+','B-','AB+','AB-','O+','O-'])],
             'last_donation_date' => 'nullable|date|before_or_equal:today',
@@ -29,6 +30,7 @@ class ProfileController extends Controller
         ]);
 
         $user->name = $data['name'];
+        $user->email = $data['email'] ?? null;
         $user->city = $data['city'] ?? null;
         $user->blood_group = $data['blood_group'];
         $user->last_donation_date = $data['last_donation_date'] ?? null;

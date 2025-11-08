@@ -25,6 +25,7 @@ class AuthController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:100',
             'phone' => 'required|string|min:6|max:20|unique:users,phone',
+            'email' => 'nullable|email|max:255',
             'blood_group' => ['required', Rule::in(['A+','A-','B+','B-','AB+','AB-','O+','O-'])],
             'password' => 'required|min:6|confirmed',
         ]);
@@ -32,6 +33,7 @@ class AuthController extends Controller
         $user = User::create([
             'name' => $data['name'],
             'phone' => $data['phone'],
+            'email' => $data['email'] ?? null,
             'blood_group' => $data['blood_group'],
             'password' => Hash::make($data['password']),
         ]);
