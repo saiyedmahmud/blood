@@ -7,6 +7,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\DonationRequestNotification;
+use App\Mail\DonationRequestAccepted;
 
 class DonationRequestController extends Controller
 {
@@ -81,6 +82,19 @@ class DonationRequestController extends Controller
         }
 
         $donationRequest->update(['status' => 'accepted']);
+
+        // Load relationships for the email
+        $donationRequest->load(['donor', 'requester']);
+
+        // Send email notification to requester if they have an email
+        if ($donationRequest->requester && $donationRequest->requester->email) {
+            try {
+                Mail::to($donationRequest->requester->email)->send(new DonationRequestAccepted($donationRequest));
+            } catch (\Exception $e) {
+                // Log the error but don't stop the process
+                \Log::error('Failed to send acceptance email: ' . $e->getMessage());
+            }
+        }
 
         return redirect()->route('donation-requests.index')->with('success', 'You have accepted the donation request!');
     }

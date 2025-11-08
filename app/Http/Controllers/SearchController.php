@@ -9,8 +9,8 @@ class SearchController extends Controller
 {
     public function index(Request $request)
     {
-        $bg = $request->query('blood_group');
-        $city = $request->query('city');
+        $bg = $request->query('blood_group', '');
+        $city = $request->query('city', '');
 
         $users = User::query()
             ->where('role', 'user')
@@ -20,6 +20,8 @@ class SearchController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        return view('search.index', compact('users', 'bg', 'city'));
+        $cities = ['Dhaka', 'Chittagong', 'Sylhet', 'Rajshahi', 'Khulna', 'Barisal', 'Rangpur', 'Mymensingh'];
+
+        return view('search.index', compact('users', 'bg', 'city', 'cities'));
     }
 }
